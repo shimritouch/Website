@@ -48,6 +48,7 @@
   scrollbar-color: rgba(62, 74, 61, 0.35) transparent;
 }
 .voice-wall > li { flex: 0 0 200px; scroll-snap-align: start; }
+.voice-wall > li:has(.review-frame) { flex-basis: 250px; }
 
 .gallery-card { margin: 0; }
 .gallery-card figcaption {
@@ -84,7 +85,8 @@
 .gallery-frame.is-standin img { filter: saturate(0.85); }
 .gallery-frame.is-missing img { visibility: hidden; }
 
-.review-frame { aspect-ratio: 9 / 16; border-radius: 28px; border: 6px solid #2c332b; }
+.review-frame { aspect-ratio: 3 / 4; border-radius: 22px; border: 0; background: #f7f3ec; }
+.review-frame img { object-fit: contain; }
 .review-frame.is-missing { aspect-ratio: 3 / 4; border: 0; background: #faf8f5; }
 .review-frame.is-missing::before {
   content: "";

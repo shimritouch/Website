@@ -52,6 +52,7 @@
     </script>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/gallery.css" />
+    <link rel="stylesheet" href="css/vip.css" />
     <link rel="stylesheet" href="css/room.css" />
     <script src="js/a11y.js"></script>
   </head>
@@ -316,37 +317,74 @@
         </div>
       </section>
 
-      <section class="px-4 py-20 md:py-28" id="vip">
+      <section class="px-4 py-20 md:py-28" id="vip" aria-labelledby="vip-title">
         <div class="mx-auto w-[min(100%,1180px)]" data-reveal>
-          <article class="relative overflow-hidden rounded-[36px] bg-primary text-cream shadow-luxury">
-            <img
-              class="parallax-layer absolute inset-0 h-[120%] w-full object-cover opacity-30"
-              data-parallax
-              src="assets/images/vip.jpg"
-              alt="ציוד ספא נייד: מגבות, נרות ושמנים איכותיים לטיפול עד הבית"
-              width="1180"
-              height="520"
-            />
-            <div class="relative grid gap-8 p-7 md:grid-cols-[0.9fr_1.1fr] md:p-12">
-              <div class="hidden overflow-hidden rounded-[28px] md:block">
-                <img class="h-full min-h-[280px] w-full object-cover transition duration-700 hover:scale-105" src="assets/images/vip.jpg" alt="ציוד ספא נייד: מגבות, נרות ושמנים איכותיים לטיפול עד הבית" />
-              </div>
-              <div>
-                <h2 class="font-display mb-3 text-[clamp(1.8rem,4vw,2.6rem)] font-bold text-white">💆‍♀️ שירות VIP עד הבית</h2>
-                <p class="mb-4 font-semibold text-sage">אין לך זמן להגיע לקליניקה? רוצה להמשיך את המנוחה ישר במיטה שלך?</p>
-                <p class="text-cream">אני מגיעה עם מיטת טיפולים מקצועית, שמנים איכותיים וציוד מלא עד אליך!</p>
-                <div class="glass-dark my-5 rounded-2xl px-4 py-3 text-cream">
-                  📍 אזורי הגעה: אופקים, נתיבות, שדרות, באר שבע, עוטף עזה והמושבים בסביבה.
+          <p class="vip-eyebrow"><span class="vip-eyebrow-mark" aria-hidden="true">✦</span>שירות VIP עד הבית</p>
+          <article class="vip-card">
+            <div class="vip-visual">
+              <div class="vip-arch">
+                <div class="vip-window">
+                  <img data-parallax src="assets/images/vip.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async" />
                 </div>
-                <p class="mb-6 text-cream">השירות בבית הלקוחה הינו בתוספת תשלום. יש לברר מחיר סופי בטלפון/וואטסאפ.</p>
+              </div>
+              <p class="vip-ticket" aria-hidden="true">
+                <span class="vip-ticket-mark">VIP</span>
+                <span>מיטה · שמנים · ציוד מלא</span>
+              </p>
+            </div>
+
+            <div class="vip-body">
+              <h2 class="font-display vip-title" id="vip-title">המיטה מגיעה אלייך</h2>
+              <p class="vip-lead">אין זמן להגיע לקליניקה? רוצה להמשיך את המנוחה ישר במיטה שלך?</p>
+
+              <ol class="vip-steps">
+                <li>
+                  <span class="vip-num" aria-hidden="true">1</span>
+                  <div>
+                    <h3>קובעות מועד</h3>
+                    <p>כותבות לי בוואטסאפ או מתקשרות, ומתאמות יום, שעה ומחיר.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="vip-num" aria-hidden="true">2</span>
+                  <div>
+                    <h3>אני מגיעה עם הכול</h3>
+                    <p>מיטת טיפולים מקצועית, שמנים איכותיים וציוד מלא, עד אלייך.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="vip-num" aria-hidden="true">3</span>
+                  <div>
+                    <h3>את נשארת לנוח</h3>
+                    <p>בסוף הטיפול לא צריך לנסוע הביתה. המנוחה נמשכת ישר במיטה שלך.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="vip-areas">
+                <h3 id="vip-areas-title">אזורי הגעה</h3>
+                <ul aria-labelledby="vip-areas-title">
+                  <li>אופקים</li>
+                  <li>נתיבות</li>
+                  <li>שדרות</li>
+                  <li>באר שבע</li>
+                  <li>עוטף עזה</li>
+                  <li>המושבים בסביבה</li>
+                </ul>
+              </div>
+
+              <p class="vip-note">השירות בבית הלקוחה הוא בתוספת תשלום. את המחיר הסופי מבררים בטלפון או בוואטסאפ.</p>
+
+              <div class="vip-actions">
                 <a
-                  class="inline-flex items-center justify-center rounded-full bg-cream px-6 py-3.5 font-semibold text-primary transition hover:-translate-y-0.5"
+                  class="vip-cta"
                   href="https://wa.me/972544459600?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%9E%D7%A8%D7%99%D7%AA%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%98%D7%99%D7%A4%D7%95%D7%9C%20VIP%20%D7%A2%D7%93%20%D7%94%D7%91%D7%99%D7%AA."
                   target="_blank"
                   rel="noopener"
                 >
-                  לתיאום טיפול VIP עד הבית 🚗
+                  לתיאום טיפול VIP בוואטסאפ<span class="sr-only">, נפתח בלשונית חדשה</span>
                 </a>
+                <a class="vip-phone" href="tel:0544459600">או בטלפון <span dir="ltr">054-4459600</span></a>
               </div>
             </div>
           </article>
@@ -356,15 +394,21 @@
       <section class="px-4 py-20 md:py-24" id="reviews" aria-labelledby="reviews-title">
         <div class="mx-auto w-[min(100%,1180px)]">
           <h2 class="font-display mb-2 text-[clamp(1.9rem,4vw,2.8rem)] font-bold text-primary" id="reviews-title" data-reveal>לקוחות כותבים ומפרגנים</h2>
-          <p class="mb-10 font-semibold text-muted" data-reveal data-delay="1">המילים נשארות כאן, בדיוק כפי שנכתבו.</p>
+          <p class="mb-3 font-semibold text-muted" data-reveal data-delay="1">המילים נשארות כאן, בדיוק כפי שנכתבו.</p>
           <p class="sr-only" id="reviews-pending" hidden>צילומי ההמלצות יתווספו בקרוב.</p>
-          <ul class="voice-wall" role="list">
-            <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: לקוחה שמחה ורעננה, 1 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-1.jpg" alt="לקוחה שמחה ורעננה" width="768" height="1024" decoding="async" /></span></button><figcaption>לקוחה שמחה ורעננה</figcaption></figure></li>
-            <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: איזה ידיים, תבורכי, 2 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-2.jpg" alt="איזה ידיים, תבורכי" width="768" height="1024" decoding="async" /></span></button><figcaption>איזה ידיים, תבורכי</figcaption></figure></li>
-            <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: שחרור עמוק לגוף ולנפש, 3 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-3.jpg" alt="שחרור עמוק לגוף ולנפש" width="768" height="1024" decoding="async" /></span></button><figcaption>שחרור עמוק לגוף ולנפש</figcaption></figure></li>
-            <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: הגעתי נסערת ויצאתי רגועה ומאוזנת, 4 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-4.jpg" alt="הגעתי נסערת ויצאתי רגועה ומאוזנת" width="768" height="1024" decoding="async" /></span></button><figcaption>הגעתי נסערת ויצאתי רגועה ומאוזנת</figcaption></figure></li>
-            <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: אני אישה חדשה לעולם ולעצמי, 5 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-5.jpg" alt="אני אישה חדשה לעולם ולעצמי" width="768" height="1024" decoding="async" /></span></button><figcaption>אני אישה חדשה לעולם ולעצמי</figcaption></figure></li>
-          </ul>
+          <div class="review-fan" data-review-fan>
+            <p class="sr-only" id="review-fan-help">חץ שמאלה לתמונה הבאה, חץ ימינה לתמונה הקודמת.</p>
+            <p class="sr-only review-fan-status" aria-live="polite"></p>
+            <button type="button" class="review-fan-btn review-fan-prev" aria-label="התמונה הקודמת" aria-describedby="review-fan-help"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="voice-wall" role="list">
+              <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: לקוחה שמחה ורעננה, 1 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-1.jpg" alt="לקוחה שמחה ורעננה" width="768" height="1024" decoding="async" /></span></button></figure></li>
+              <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: איזה ידיים, תבורכי, 2 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-2.jpg" alt="איזה ידיים, תבורכי" width="768" height="1024" decoding="async" /></span></button></figure></li>
+              <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: שחרור עמוק לגוף ולנפש, 3 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-3.jpg" alt="שחרור עמוק לגוף ולנפש" width="768" height="1024" decoding="async" /></span></button></figure></li>
+              <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: הגעתי נסערת ויצאתי רגועה ומאוזנת, 4 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-4.jpg" alt="הגעתי נסערת ויצאתי רגועה ומאוזנת" width="768" height="1024" decoding="async" /></span></button></figure></li>
+              <li><figure class="gallery-card"><button type="button" class="gallery-open" aria-label="הגדלת התמונה: אני אישה חדשה לעולם ולעצמי, 5 מתוך 5"><span class="gallery-frame review-frame"><img src="assets/whatsapp-reviews/review-5.jpg" alt="אני אישה חדשה לעולם ולעצמי" width="768" height="1024" decoding="async" /></span></button></figure></li>
+            </ul>
+            <button type="button" class="review-fan-btn review-fan-next" aria-label="התמונה הבאה" aria-describedby="review-fan-help"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
         </div>
       </section>
 

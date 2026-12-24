@@ -1,0 +1,236 @@
+.vip-card {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  overflow: hidden;
+  padding: 3.25rem 1.75rem 1.75rem;
+  border-radius: 40px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(220, 226, 216, 0.16), transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(138, 154, 134, 0.22), transparent 60%),
+    linear-gradient(160deg, #3e4a3d 0%, #2c362b 100%);
+  color: #faf8f5;
+  box-shadow: 0 40px 80px -40px rgba(44, 51, 43, 0.55);
+}
+.vip-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(250, 248, 245, 0.14);
+  border-radius: 30px;
+  pointer-events: none;
+}
+
+.vip-visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 250px);
+}
+.vip-arch {
+  padding: 8px;
+  border: 1px solid rgba(250, 248, 245, 0.3);
+  border-radius: 999px 999px 32px 32px;
+}
+.vip-window {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 26px 26px;
+  isolation: isolate;
+}
+.vip-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(28, 36, 27, 0.45));
+  pointer-events: none;
+}
+.vip-window img {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 80px);
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.vip-ticket {
+  position: absolute;
+  bottom: 1.5rem;
+  inset-inline-start: -0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.55rem 0.95rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  background: #faf8f5;
+  color: #2c332b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.45);
+}
+.vip-ticket-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3e4a3d;
+  color: #faf8f5;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.vip-body { position: relative; }
+.vip-eyebrow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  margin: 0 auto -1.6rem;
+  padding: 0.7rem 1.6rem;
+  border: 1.5px solid #3e4a3d;
+  border-radius: 999px;
+  background: #faf8f5;
+  color: #2c332b;
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+  font-weight: 600;
+  box-shadow: 0 18px 36px -18px rgba(44, 51, 43, 0.55);
+}
+.vip-eyebrow-mark { color: #3e4a3d; font-size: 0.9em; }
+.vip-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #fff;
+}
+.vip-lead {
+  margin: 0 0 2rem;
+  max-width: 34ch;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #dce2d8;
+}
+
+.vip-steps {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+.vip-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: -1.25rem;
+  inset-inline-start: 21px;
+  border-inline-start: 1px dashed rgba(250, 248, 245, 0.35);
+}
+.vip-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.vip-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(250, 248, 245, 0.55);
+  border-radius: 50%;
+  background: #344033;
+  font-family: "Rubik", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.vip-steps h3 { margin: 0.35rem 0 0.15rem; font-size: 1.05rem; font-weight: 700; color: #fff; }
+.vip-steps p { margin: 0; color: #e8ece5; }
+
+.vip-areas {
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 22px;
+  background: rgba(250, 248, 245, 0.07);
+  border: 1px solid rgba(250, 248, 245, 0.16);
+}
+.vip-areas h3 { margin: 0 0 0.7rem; font-size: 0.95rem; font-weight: 700; color: #dce2d8; }
+.vip-areas ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.vip-areas li {
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(250, 248, 245, 0.35);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.vip-note { margin: 0 0 1.5rem; font-size: 0.95rem; color: #e8ece5; }
+
+.vip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.vip-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  background: #faf8f5;
+  color: #3e4a3d;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.vip-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6); }
+.vip-phone {
+  color: #faf8f5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(250, 248, 245, 0.5);
+}
+.vip-phone:hover { text-decoration-color: #faf8f5; }
+
+@media (min-width: 860px) {
+  .vip-card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 4rem;
+    padding: 4.5rem 4rem 3.5rem;
+  }
+  .vip-visual { width: 100%; max-width: 400px; }
+  .vip-ticket { inset-inline-start: auto; inset-inline-end: -1.5rem; bottom: 3rem; }
+}
+
+html.a11y-contrast .vip-card { background: #000 !important; box-shadow: none; }
+html.a11y-contrast .vip-card::before,
+html.a11y-contrast .vip-window::after { display: none; }
+html.a11y-contrast #vip .vip-ticket,
+html.a11y-contrast #vip .vip-num,
+html.a11y-contrast #vip .vip-areas,
+html.a11y-contrast #vip .vip-areas li {
+  background: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+html.a11y-contrast #vip .vip-eyebrow,
+html.a11y-contrast #vip .vip-eyebrow-mark {
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: none;
+}
+html.a11y-contrast #vip .vip-eyebrow { border: 2px solid #000 !important; }
+html.a11y-contrast #vip .vip-eyebrow-mark { background: transparent !important; }
+html.a11y-contrast #vip .vip-ticket-mark { background: #fff !important; color: #000 !important; }
+html.a11y-contrast #vip a.vip-phone { background: transparent !important; color: #fff !important; text-decoration-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vip-cta { transition: none; }
+  .vip-cta:hover { transform: none; }
+}

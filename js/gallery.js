@@ -19,14 +19,17 @@
 
   var wall = document.querySelector(".voice-wall");
   var pending = document.getElementById("reviews-pending");
+  var fan = null;
 
   function settleReviews() {
     if (!wall) return;
     var frames = wall.querySelectorAll(".gallery-frame");
     var missing = wall.querySelectorAll(".gallery-frame.is-missing");
     var waiting = frames.length > 0 && missing.length === frames.length;
+    var shell = wall.closest(".review-fan");
     wall.classList.toggle("is-waiting", waiting);
     wall.setAttribute("aria-hidden", waiting ? "true" : "false");
+    if (shell) shell.classList.toggle("is-waiting", waiting);
     if (pending) pending.hidden = !waiting;
     wall.querySelectorAll(".gallery-open").forEach(function (btn) {
       if (waiting) btn.setAttribute("tabindex", "-1");
@@ -36,6 +39,7 @@
       var item = frame.closest("li");
       if (item) item.hidden = !waiting;
     });
+    if (fan) fan.paint(false);
   }
 
   document.querySelectorAll(".voice-wall .gallery-frame img").forEach(function (img) {
@@ -49,9 +53,99 @@
   });
   settleReviews();
 
+  function setupFan(list) {
+    var shell = list.closest(".review-fan");
+    var items = Array.prototype.slice.call(list.children);
+    var total = items.length;
+    var index = 0;
+    var status = shell.querySelector(".review-fan-status");
+    var prev = shell.querySelector(".review-fan-prev");
+    var next = shell.querySelector(".review-fan-next");
+
+    function offsetOf(i) {
+      var raw = (i - index + total) % total;
+      if (raw > total / 2) raw -= total;
+      return raw;
+    }
+
+    function nameOf(i) {
+      var img = items[i].querySelector("img");
+      return (img && img.getAttribute("alt")) || "";
+    }
+
+    function paint(announce) {
+      var waiting = list.classList.contains("is-waiting");
+      items.forEach(function (item, i) {
+        var offset = offsetOf(i);
+        var btn = item.querySelector(".gallery-open");
+        item.setAttribute("data-offset", String(offset));
+        if (waiting) return;
+        item.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
+        if (!btn) return;
+        if (offset === 0) {
+          btn.removeAttribute("tabindex");
+          btn.setAttribute("aria-current", "true");
+        } else {
+          btn.setAttribute("tabindex", "-1");
+          btn.removeAttribute("aria-current");
+        }
+      });
+      if (status && announce) status.textContent = "תמונה " + (index + 1) + " מתוך " + total + ": " + nameOf(index);
+    }
+
+    function go(target, focusCard) {
+      if (!total || list.classList.contains("is-waiting")) return;
+      index = (target + total) % total;
+      paint(true);
+      if (focusCard) items[index].querySelector(".gallery-open").focus();
+    }
+
+    if (prev) prev.addEventListener("click", function () { go(index - 1, false); });
+    if (next) next.addEventListener("click", function () { go(index + 1, false); });
+
+    shell.addEventListener("keydown", function (event) {
+      var map = { ArrowLeft: index + 1, ArrowRight: index - 1, Home: 0, End: total - 1 };
+      if (!(event.key in map)) return;
+      event.preventDefault();
+      go(map[event.key], event.target.closest(".gallery-open"));
+    });
+
+    var startX = null;
+    list.addEventListener("touchstart", function (event) {
+      startX = event.touches[0].clientX;
+    }, { passive: true });
+    list.addEventListener("touchend", function (event) {
+      if (startX === null) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 45) go(dx < 0 ? index + 1 : index - 1, false);
+    });
+
+    paint(false);
+    return {
+      owns: function (btn) {
+        return list.contains(btn);
+      },
+      isFront: function (btn) {
+        return items[index] && items[index].contains(btn);
+      },
+      focusCard: function (btn) {
+        var item = btn.closest("li");
+        var target = items.indexOf(item);
+        if (target >= 0) go(target, false);
+      },
+      show: function (i) {
+        go(i, false);
+        return items[index].querySelector(".gallery-open");
+      },
+      paint: paint,
+    };
+  }
+
   var room = null;
   var stage = document.querySelector("[data-room]");
   if (stage) room = setupRoom(stage.closest(".room"), stage);
+  if (wall && wall.closest(".review-fan")) fan = setupFan(wall);
 
   function setupRoom(section, stage) {
     var slides = stage.querySelectorAll(".room-slide");
@@ -180,10 +274,11 @@
     var figure = btn.closest("figure");
     var caption = figure.querySelector(".room-name") || figure.querySelector("figcaption");
     var label = (btn.getAttribute("aria-label") || "").replace(/^הגדלת התמונה:\s*/, "");
-    lbImg.alt = label;
+    var alt = img ? img.getAttribute("alt") : "";
+    lbImg.alt = alt || label;
     lbImg.src = img ? img.getAttribute("src") : "";
     lbImg.style.objectPosition = img ? img.style.objectPosition : "";
-    var name = caption ? caption.textContent.trim() : label;
+    var name = caption ? caption.textContent.trim() : (alt || label);
     lbCaption.textContent = name + " (" + (lbIndex + 1) + " מתוך " + lbButtons.length + ")";
   }
 
@@ -204,6 +299,7 @@
     lbImg.removeAttribute("src");
     document.body.classList.remove("lightbox-open");
     if (room && lbOpener && room.owns(lbOpener)) lbOpener = room.show(lbIndex);
+    if (fan && lbOpener && fan.owns(lbOpener)) lbOpener = fan.show(lbIndex);
     if (lbOpener) lbOpener.focus();
   }
 
@@ -215,6 +311,10 @@
 
   document.querySelectorAll(".gallery-open").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (fan && fan.owns(btn) && !fan.isFront(btn)) {
+        fan.focusCard(btn);
+        return;
+      }
       if (btn.querySelector(".is-missing")) return;
       var section = btn.closest("section");
       var all = section ? section.querySelectorAll(".gallery-open") : [btn];

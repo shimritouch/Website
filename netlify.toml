@@ -4,8 +4,8 @@
 
 [functions]
   node_bundler = "esbuild"
-  external_node_modules = ["@netlify/blobs", "@resvg/resvg-js"]
-  included_files = ["assets/images/voucher-bg.jpg", "assets/images/ShimriTouch.svg", "netlify/functions/fonts/*.ttf"]
+  external_node_modules = ["@netlify/blobs", "puppeteer-core", "@sparticuz/chromium"]
+  included_files = ["assets/images/voucher-bg.jpg", "assets/images/ShimriTouch.svg", "css/voucher.css", "js/voucher-card.js", "netlify/functions/fonts/*.ttf"]
 
 [[redirects]]
   from = "/api/*"

@@ -71,11 +71,11 @@ exports.handler = async function (event) {
 
     if (method === "POST" && /^\/vouchers\/[^/]+\/download$/.test(path)) {
       var downloadCode = decodeURIComponent(path.split("/")[2]);
-      var downloaded = await storeApi.withStore(function (store) {
+      var downloadedVoucher = await storeApi.withStore(function (store) {
         logic.unlockVoucher(store, downloadCode, body.phone);
-        return voucherImage.renderVoucherPng(store.vouchers[String(downloadCode)]);
+        return store.vouchers[String(downloadCode)];
       }, event);
-      return pngResponse(downloaded);
+      return pngResponse(await voucherImage.renderVoucherPng(downloadedVoucher));
     }
 
     if (method === "POST" && /^\/vouchers\/[^/]+\/unlock$/.test(path)) {
@@ -124,16 +124,16 @@ exports.handler = async function (event) {
 
     if (method === "GET" && /^\/vouchers\/[^/]+\/image$/.test(path)) {
       var imageCode = decodeURIComponent(path.split("/")[2]);
-      var png = await storeApi.withStore(function (store) {
+      var imageVoucher = await storeApi.withStore(function (store) {
         var voucher = store.vouchers[String(imageCode)];
         if (!voucher) {
           var missing = new Error("שובר לא נמצא");
           missing.statusCode = 404;
           throw missing;
         }
-        return voucherImage.renderVoucherPng(voucher);
+        return voucher;
       }, event);
-      return pngResponse(png);
+      return pngResponse(await voucherImage.renderVoucherPng(imageVoucher));
     }
 
     if (method === "GET" && path === "/vouchers") {

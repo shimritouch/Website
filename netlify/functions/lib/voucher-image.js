@@ -165,7 +165,8 @@ function isServerlessRuntime() {
 }
 
 async function launchBrowser() {
-  var puppeteer = require("puppeteer-core");
+  var puppeteerModule = await import("puppeteer-core");
+  var puppeteer = puppeteerModule.default || puppeteerModule;
   if (isServerlessRuntime()) {
     var chromiumModule = await import("@sparticuz/chromium");
     var chromium = chromiumModule.default || chromiumModule;
